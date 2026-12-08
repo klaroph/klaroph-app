@@ -30,6 +30,7 @@ import DashboardProCard from '@/components/dashboard/DashboardProCard'
 import GoalMomentumSection from '@/components/dashboard/GoalMomentumSection'
 import KlaroInsightCard from '@/components/dashboard/KlaroInsightCard'
 import FirstIncomeAllocateCard from '@/components/dashboard/FirstIncomeAllocateCard'
+import LucentoDashboardBanner from '@/components/lucento/LucentoDashboardBanner'
 import { deriveMonthInsights } from '@/lib/dashboardInsight'
 import { useDashboardMonthMoney } from '@/hooks/useDashboardMonthMoney'
 import { useDashboardProfile } from '@/contexts/DashboardProfileContext'
@@ -282,6 +283,10 @@ export default function DashboardPage() {
 
       <div className="w-full max-lg:order-1">
         <ActivationCelebration isPro={isPro} />
+      </div>
+
+      <div className="w-full max-lg:order-1">
+        <LucentoDashboardBanner />
       </div>
 
       <FirstIncomeAllocateCard refreshTrigger={refreshTrigger} />

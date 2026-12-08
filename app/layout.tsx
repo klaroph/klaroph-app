@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import RegisterServiceWorker from "@/components/RegisterServiceWorker";
 import "./globals.css";
 import "./klaroph-v2.css";
+import "./lucento-promo.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

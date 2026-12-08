@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import Footer from '@/components/Footer'
+import { LucentoToolCard, LucentoTopBar } from '@/components/lucento/LucentoPromo'
 
 const canonicalUrl = 'https://klaroph.com/tools'
 
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
 export default function ToolsHubPage() {
   return (
     <div className="tools-hub-wrap">
+      <LucentoTopBar />
       <header className="tools-hub-header">
         <Link href="/" className="tools-hub-logo" aria-label="KlaroPH home">
           <Image
@@ -70,6 +72,8 @@ export default function ToolsHubPage() {
             <p>Compute simple or prorated 13th month pay using Philippine labor rules and salary basis.</p>
           </Link>
         </section>
+
+        <LucentoToolCard placement="tools-hub" />
 
         <section className="tools-hub-seo" aria-label="Why Filipinos use financial calculators">
           <h2 className="tools-hub-seo-title">Why Filipinos Use Financial Calculators</h2>

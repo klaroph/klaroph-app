@@ -22,6 +22,8 @@ import PasswordInput from '@/components/auth/PasswordInput'
 import { KLARO_ICONS, KlaroFlow, PrincipleCard, type KlaroTone } from '../brand/KlaroBrand'
 import heroWebImage from '@/public/web.png'
 import heroMobileImage from '@/public/mobile.png'
+import { LucentoBand, LucentoTopBar } from '@/components/lucento/LucentoPromo'
+import { lucentoPlayUrl } from '@/lib/lucento'
 
 const HowKlaroPHWorksModal = dynamic(
   () => import('../../components/onboarding/HowKlaroPHWorksModal'),
@@ -319,6 +321,7 @@ export default function LandingPageClient() {
   return (
     <div className="landing-page">
       <a href="#main-content" className="landing-skip-link">Skip to main content</a>
+      <LucentoTopBar />
       <nav className="landing-nav">
         <Link href="/" className="landing-nav-brand" aria-label="KlaroPH home">
           <KlaroPHHandLogo size={56} variant="onBlue" priority />
@@ -327,6 +330,7 @@ export default function LandingPageClient() {
           <div className="landing-nav-links-primary">
             <a href="#features" className="landing-nav-link">Features</a>
             <a href="#how" className="landing-nav-link">How it works</a>
+            <a href="#lucento" className="landing-nav-link">Android app</a>
             <button type="button" className="landing-nav-link landing-nav-link-btn" onClick={() => setShowHowItWorks(true)}>
               Purpose
             </button>
@@ -373,6 +377,12 @@ export default function LandingPageClient() {
                 </Link>
               </div>
               <p className="landing-hero-pwa-helper">Free to start · No credit card required</p>
+              <p className="landing-hero-lucento">
+                On Android?{' '}
+                <a href={lucentoPlayUrl('home-hero')} target="_blank" rel="noopener">
+                  Get Lucento, our budget app, free on Google Play
+                </a>
+              </p>
             </div>
             <div className="landing-hero-right">
               <div className="landing-hero-mock-stack">
@@ -394,6 +404,8 @@ export default function LandingPageClient() {
             </div>
           </div>
         </section>
+
+        <LucentoBand />
 
         {/* SEO section below hero */}
         <section className="landing-seo-why" aria-label="Why Filipinos Use KlaroPH">
