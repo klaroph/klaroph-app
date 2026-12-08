@@ -118,7 +118,8 @@ function renderHtml(campaign: MarketingCampaign, ctx: CampaignRenderContext, cta
           ${paragraphs(campaign.intro, '')}
         </td></tr>
         ${campaign.heroImage ? `<tr><td align="center" style="padding:8px 32px 20px;">
-          <a href="${escapeHtml(ctaUrl)}"><img src="${escapeHtml(campaign.heroImage.url)}" alt="${escapeHtml(campaign.heroImage.alt)}" width="${campaign.heroImage.width}" height="${campaign.heroImage.height}" style="display:block; width:100%; max-width:${campaign.heroImage.width}px; height:auto; border-radius:12px; border:0;" /></a>
+          <a href="${escapeHtml(campaign.heroImage.href ?? ctaUrl)}"><img src="${escapeHtml(campaign.heroImage.url)}" alt="${escapeHtml(campaign.heroImage.alt)}" width="${campaign.heroImage.width}" height="${campaign.heroImage.height}" style="display:block; width:100%; max-width:${campaign.heroImage.width}px; height:auto; border-radius:12px; border:0;" /></a>
+          ${campaign.heroImage.caption ? `<p style="margin:10px 0 0; font-size:15px; font-weight:600;"><a href="${escapeHtml(campaign.heroImage.href ?? ctaUrl)}" style="color:${COLOR.primary}; text-decoration:none;">${escapeHtml(campaign.heroImage.caption)} &rarr;</a></p>` : ''}
         </td></tr>` : ''}
         <tr><td align="center" style="padding:8px 24px 20px;">${renderFlowHtml(campaign.flow)}</td></tr>
         <tr><td style="padding:0 32px 8px;">${renderFeaturesHtml(campaign)}</td></tr>
@@ -153,6 +154,7 @@ function renderText(campaign: MarketingCampaign, ctx: CampaignRenderContext, cta
     greeting(ctx.firstName),
     '',
     ...campaign.intro.flatMap((line) => [line, '']),
+    ...(campaign.heroImage?.caption ? [`${campaign.heroImage.caption}: ${campaign.heroImage.href ?? ctaUrl}`, ''] : []),
     campaign.flow.map((s) => s.toUpperCase()).join(' → '),
     '',
     `${campaign.featuresTitle}:`,

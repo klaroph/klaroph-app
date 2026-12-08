@@ -6,7 +6,7 @@ import type { MarketingCampaign } from './index'
  *
  * Rules for this email (Lucento's TRUTH_RULES T30–T33 and T43): same maker, positive framing ("KlaroPH on the web,
  * Lucento on your phone"), never calls KlaroPH worse; KlaroPH users' data never goes to Lucento; Google Play's own
- * badge for the store link; the picture shows demo data and says so. Copy only: no balances or user data here.
+ * badge for the store link; the film (YouTube, narrated with an AI voice and labelled so there) shows demo data. Copy only: no balances or user data here.
  */
 const PLAY_URL =
   'https://play.google.com/store/apps/details?id=com.lucento.app&referrer=utm_source%3Dklaroph%26utm_medium%3Demail%26utm_campaign%3Dlaunch'
@@ -22,11 +22,12 @@ export const lucentoLaunchCampaign: MarketingCampaign = {
     "We've built Lucento, a budget app for Android phones, and it's now on Google Play.",
   ],
   heroImage: {
-    url: 'https://klaroph.com/email/lucento-on-google-play.jpg',
-    alt:
-      "Lucento's Budget screen with demo data: ₱7,979.90 spent of a ₱25,900.00 budget, 31% spent and on track. Text: From the maker of KlaroPH. KlaroPH on the web. Lucento on your phone.",
+    url: 'https://klaroph.com/email/lucento-film.jpg',
+    alt: "Play the Lucento film on YouTube (1 minute 39 seconds): \"See your money clearly\", with Lucento's home screen.",
     width: 496,
-    height: 620,
+    height: 279,
+    href: 'https://youtu.be/ROYCpEJtmyg',
+    caption: 'Watch Lucento in 1½ minutes',
   },
   flow: ['Type it', 'Check it', 'Save it'],
   featuresTitle: "Why you'll like it",
