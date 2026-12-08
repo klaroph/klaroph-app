@@ -117,10 +117,16 @@ function renderHtml(campaign: MarketingCampaign, ctx: CampaignRenderContext, cta
           <p style="margin:0 0 12px;">${escapeHtml(greeting(ctx.firstName))}</p>
           ${paragraphs(campaign.intro, '')}
         </td></tr>
+        ${campaign.heroImage ? `<tr><td align="center" style="padding:8px 32px 20px;">
+          <a href="${escapeHtml(campaign.heroImage.href ?? ctaUrl)}"><img src="${escapeHtml(campaign.heroImage.url)}" alt="${escapeHtml(campaign.heroImage.alt)}" width="${campaign.heroImage.width}" height="${campaign.heroImage.height}" style="display:block; width:100%; max-width:${campaign.heroImage.width}px; height:auto; border-radius:12px; border:0;" /></a>
+          ${campaign.heroImage.caption ? `<p style="margin:10px 0 0; font-size:15px; font-weight:600;"><a href="${escapeHtml(campaign.heroImage.href ?? ctaUrl)}" style="color:${COLOR.primary}; text-decoration:none;">${escapeHtml(campaign.heroImage.caption)} &rarr;</a></p>` : ''}
+        </td></tr>` : ''}
         <tr><td align="center" style="padding:8px 24px 20px;">${renderFlowHtml(campaign.flow)}</td></tr>
         <tr><td style="padding:0 32px 8px;">${renderFeaturesHtml(campaign)}</td></tr>
         <tr><td align="center" style="padding:24px 32px 8px;">
-          <a href="${escapeHtml(ctaUrl)}" style="display:inline-block; padding:14px 30px; border-radius:999px; background:${COLOR.yellow}; color:${COLOR.primaryDark}; font-weight:700; text-decoration:none;">${escapeHtml(campaign.cta.label)}</a>
+          ${campaign.cta.badge
+            ? `<a href="${escapeHtml(ctaUrl)}" style="display:inline-block; text-decoration:none;"><img src="${escapeHtml(campaign.cta.badge.imageUrl)}" alt="${escapeHtml(campaign.cta.label)}" width="${campaign.cta.badge.width}" height="${campaign.cta.badge.height}" style="display:block; border:0;" /></a>`
+            : `<a href="${escapeHtml(ctaUrl)}" style="display:inline-block; padding:14px 30px; border-radius:999px; background:${COLOR.yellow}; color:${COLOR.primaryDark}; font-weight:700; text-decoration:none;">${escapeHtml(campaign.cta.label)}</a>`}
         </td></tr>
         <tr><td style="padding:20px 32px 28px;">
           ${paragraphs(campaign.closing, `color:${COLOR.primaryDark}; font-weight:600;`)}
@@ -148,12 +154,13 @@ function renderText(campaign: MarketingCampaign, ctx: CampaignRenderContext, cta
     greeting(ctx.firstName),
     '',
     ...campaign.intro.flatMap((line) => [line, '']),
+    ...(campaign.heroImage?.caption ? [`${campaign.heroImage.caption}: ${campaign.heroImage.href ?? ctaUrl}`, ''] : []),
     campaign.flow.map((s) => s.toUpperCase()).join(' → '),
     '',
     `${campaign.featuresTitle}:`,
     ...campaign.features.map((f) => `• ${f.title} — ${f.body}`),
     '',
-    `${campaign.cta.label} ${ctaUrl}`,
+    `${campaign.cta.label}: ${ctaUrl}`,
     '',
     ...campaign.closing,
     '',
@@ -165,8 +172,14 @@ function renderText(campaign: MarketingCampaign, ctx: CampaignRenderContext, cta
   ].join('\n')
 }
 
+/** The call to action's link: an absolute `url` as is, else `path` on the app URL. */
+export function ctaHref(campaign: MarketingCampaign, appUrl: string): string {
+  if (campaign.cta.url) return campaign.cta.url
+  return `${appUrl}${campaign.cta.path ?? ''}`
+}
+
 export function renderCampaignEmail(campaign: MarketingCampaign, ctx: CampaignRenderContext): RenderedCampaignEmail {
-  const ctaUrl = `${ctx.appUrl}${campaign.cta.path}`
+  const ctaUrl = ctaHref(campaign, ctx.appUrl)
   return {
     subject: campaign.subject,
     html: renderHtml(campaign, ctx, ctaUrl),
