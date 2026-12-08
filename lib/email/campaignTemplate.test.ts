@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { getMarketingCampaign } from './campaigns'
+import { lucentoLaunchCampaign } from './campaigns/lucentoLaunch'
 import { v2LaunchCampaign } from './campaigns/v2Launch'
 import { getFirstName, renderCampaignEmail } from './campaignTemplate'
 import { buildCampaignMessage } from './campaignSender'
@@ -38,8 +39,24 @@ describe('renderCampaignEmail', () => {
     expect(html).toContain('&lt;b&gt;Juan&lt;/b&gt;')
   })
 
+  it('renders the Lucento announcement with the Play badge, tagged link, picture and unsubscribe link', () => {
+    const { subject, html, text } = renderCampaignEmail(lucentoLaunchCampaign, ctx)
+    const play =
+      'https://play.google.com/store/apps/details?id=com.lucento.app&amp;referrer=utm_source%3Dklaroph%26utm_medium%3Demail%26utm_campaign%3Dlaunch'
+    expect(subject).toBe('New from the KlaroPH team: Lucento, now on Google Play')
+    expect(html).toContain(`href="${play}"`)
+    expect(html).not.toContain('href="https://klaroph.comundefined"')
+    expect(html).toContain('src="https://www.lucentoapp.com/badges/get-it-on-google-play-en.png"')
+    expect(html).toContain('alt="Get it on Google Play"')
+    expect(html).toContain('src="https://klaroph.com/email/lucento-on-google-play.jpg"')
+    expect(html).toContain('href="https://klaroph.com/unsubscribe?token=t"')
+    expect(text).toContain('Get it on Google Play: https://play.google.com/store/apps/details?id=com.lucento.app&referrer=utm_source%3Dklaroph')
+    expect(text).toContain('Unsubscribe: https://klaroph.com/unsubscribe?token=t')
+  })
+
   it('is registered under its stable id', () => {
     expect(getMarketingCampaign('v2-launch-2026')).toBe(v2LaunchCampaign)
+    expect(getMarketingCampaign('lucento-launch-2026-12')).toBe(lucentoLaunchCampaign)
     expect(getMarketingCampaign('unknown')).toBeNull()
   })
 })

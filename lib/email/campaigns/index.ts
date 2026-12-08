@@ -1,3 +1,4 @@
+import { lucentoLaunchCampaign } from './lucentoLaunch'
 import { v2LaunchCampaign } from './v2Launch'
 
 export type MarketingCampaign = {
@@ -12,14 +13,25 @@ export type MarketingCampaign = {
   flow: string[]
   featuresTitle: string
   features: { title: string; body: string }[]
-  /** `path` is appended to the app URL, e.g. '/dashboard'. */
-  cta: { label: string; path: string }
+  /**
+   * `path` is appended to the app URL, e.g. '/dashboard'. `url` (absolute) is used as is instead, for a link outside
+   * KlaroPH. `badge` shows a store's official badge image as the button (store guidelines require the badge, not our
+   * own button, for store links); `label` is then its alt text and the plain-text line.
+   */
+  cta: {
+    label: string
+    path?: string
+    url?: string
+    badge?: { imageUrl: string; width: number; height: number }
+  }
+  /** Optional picture after the intro, linked to the call to action. Absolute URL; `alt` describes it. */
+  heroImage?: { url: string; alt: string; width: number; height: number }
   closing: string[]
   signoff: string
   postscript?: string
 }
 
-const CAMPAIGNS: readonly MarketingCampaign[] = [v2LaunchCampaign]
+const CAMPAIGNS: readonly MarketingCampaign[] = [v2LaunchCampaign, lucentoLaunchCampaign]
 
 export function listMarketingCampaigns(): readonly MarketingCampaign[] {
   return CAMPAIGNS
