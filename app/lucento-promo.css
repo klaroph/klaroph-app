@@ -1,0 +1,394 @@
+/* Lucento cross-promotion (components/lucento). Navy surfaces echo Lucento's own screens so the promo reads as a
+   different product from the same team; accents reuse KlaroPH's yellow. */
+:root {
+  --lucento-navy: #0d1733;
+  --lucento-navy-2: #16234a;
+  --lucento-ink: #f4f7ff;
+  --lucento-ink-muted: rgba(244, 247, 255, 0.74);
+  --lucento-accent: var(--color-yellow, #fcd116);
+}
+
+/* ---- Top bar ---- */
+.lucento-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 16px;
+  background: var(--lucento-navy);
+  color: var(--lucento-ink);
+  font-size: 14px;
+  line-height: 1.35;
+  text-decoration: none;
+  text-align: center;
+}
+.lucento-topbar:hover .lucento-topbar-cta,
+.lucento-topbar:focus-visible .lucento-topbar-cta {
+  text-decoration: underline;
+}
+.lucento-topbar:focus-visible {
+  outline: 3px solid var(--lucento-accent);
+  outline-offset: -3px;
+}
+.lucento-topbar-icon {
+  flex: none;
+  border-radius: 5px;
+  background: #fff;
+}
+.lucento-topbar-text strong {
+  font-weight: 700;
+}
+.lucento-topbar-cta {
+  flex: none;
+  font-weight: 700;
+  color: var(--lucento-accent);
+  white-space: nowrap;
+}
+.lucento-topbar-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lucento-topbar-text--short {
+  display: none;
+}
+@media (max-width: 640px) {
+  .lucento-topbar {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .lucento-topbar-text--long {
+    display: none;
+  }
+  .lucento-topbar-text--short {
+    display: inline;
+  }
+}
+
+/* The homepage nav is fixed: pin the bar above it and push the nav and page down by the bar's height. */
+.landing-page > .lucento-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 101;
+  height: 44px;
+}
+.landing-page > .landing-nav {
+  top: 44px;
+}
+.landing-page > main {
+  padding-top: 44px;
+}
+
+/* ---- Shared bits ---- */
+.lucento-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--lucento-accent);
+}
+.lucento-eyebrow img {
+  border-radius: 6px;
+  background: #fff;
+}
+.lucento-fine {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--lucento-ink-muted);
+}
+.lucento-play-badge {
+  display: inline-block;
+  border-radius: 8px;
+  line-height: 0;
+}
+.lucento-play-badge:focus-visible {
+  outline: 3px solid var(--lucento-accent);
+  outline-offset: 2px;
+}
+.lucento-play-badge img {
+  height: auto;
+}
+
+/* ---- Homepage band ---- */
+.lucento-band {
+  scroll-margin-top: 140px;
+  padding: 64px 24px;
+  background:
+    radial-gradient(120% 80% at 85% 10%, rgba(0, 56, 168, 0.55) 0%, rgba(0, 56, 168, 0) 60%),
+    linear-gradient(180deg, var(--lucento-navy-2) 0%, var(--lucento-navy) 100%);
+  color: var(--lucento-ink);
+}
+.lucento-band-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 48px;
+  align-items: center;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.lucento-band-title {
+  margin: 0 0 14px;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.15;
+  font-weight: 800;
+  color: #fff;
+}
+.lucento-band-lead {
+  margin: 0 0 24px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--lucento-ink-muted);
+  max-width: 56ch;
+}
+.lucento-band-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lucento-band-points li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 14px;
+  border-left: 3px solid var(--lucento-accent);
+}
+.lucento-band-points strong {
+  font-size: 15px;
+  color: #fff;
+}
+.lucento-band-points span {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--lucento-ink-muted);
+}
+.lucento-band-actions {
+  margin: 0 0 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.lucento-band-actions .lucento-fine {
+  margin: 0;
+}
+.lucento-band-note {
+  margin-top: 20px;
+  max-width: 60ch;
+}
+.lucento-band-note a {
+  color: #fff;
+  text-decoration: underline;
+}
+.lucento-band-phone {
+  margin: 0;
+  justify-self: center;
+  text-align: center;
+}
+.lucento-band-phone img {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  border-radius: 28px;
+  border: 6px solid #263559;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.lucento-band-phone figcaption {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--lucento-ink-muted);
+}
+@media (max-width: 860px) {
+  .lucento-band {
+    padding: 48px 20px;
+  }
+  .lucento-band-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .lucento-band-phone img {
+    max-width: 200px;
+  }
+}
+@media (max-width: 560px) {
+  .lucento-band-points {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Hero line under the KlaroPH CTAs ---- */
+.landing-hero-lucento {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.landing-hero-lucento a {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- Calculator card ---- */
+.lucento-tool-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px;
+  gap: 20px;
+  align-items: center;
+  margin: 8px 0 24px;
+  padding: 24px;
+  border-radius: var(--radius-lg, 20px);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(0, 56, 168, 0.5) 0%, rgba(0, 56, 168, 0) 65%),
+    var(--lucento-navy);
+  color: var(--lucento-ink);
+}
+.lucento-tool-title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 800;
+  color: #fff;
+}
+.lucento-tool-body {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--lucento-ink-muted);
+}
+.lucento-tool-phone {
+  margin: 0;
+  text-align: center;
+}
+.lucento-tool-phone img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 4px solid #263559;
+}
+.lucento-tool-phone figcaption {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--lucento-ink-muted);
+}
+@media (max-width: 480px) {
+  .lucento-tool-card {
+    grid-template-columns: minmax(0, 1fr) 96px;
+    gap: 14px;
+    padding: 20px;
+  }
+  .lucento-tool-title {
+    font-size: 18px;
+  }
+}
+/* Rail copy on wide screens, inline copy below that (the tools grid stacks under 1280px). */
+.lucento-tool-card--rail {
+  margin-top: 0;
+}
+@media (max-width: 1279px) {
+  .lucento-tool-card--rail {
+    display: none;
+  }
+}
+@media (min-width: 1280px) {
+  .lucento-tool-card--inline {
+    display: none;
+  }
+}
+.tools-hub-main > .lucento-tool-card {
+  margin-top: 32px;
+}
+
+/* ---- Signed-in dashboard banner ---- */
+.lucento-dash-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md, 16px);
+  background: var(--lucento-navy);
+  color: var(--lucento-ink);
+}
+.lucento-dash-banner-icon {
+  flex: none;
+  border-radius: 10px;
+  background: #fff;
+}
+.lucento-dash-banner-copy {
+  flex: 1;
+  min-width: 0;
+}
+.lucento-dash-banner-title {
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+.lucento-dash-banner-body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--lucento-ink-muted);
+}
+.lucento-dash-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.lucento-dash-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm, 10px);
+  background: var(--lucento-accent);
+  color: var(--lucento-navy);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.lucento-dash-banner-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--lucento-ink-muted);
+  cursor: pointer;
+}
+.lucento-dash-banner-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.lucento-dash-banner-cta:focus-visible,
+.lucento-dash-banner-close:focus-visible {
+  outline: 3px solid var(--lucento-accent);
+  outline-offset: 2px;
+}
+@media (max-width: 560px) {
+  .lucento-dash-banner {
+    flex-wrap: wrap;
+  }
+  .lucento-dash-banner-copy {
+    flex-basis: calc(100% - 60px);
+  }
+  .lucento-dash-banner-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

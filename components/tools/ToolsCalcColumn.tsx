@@ -2,6 +2,8 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { LUCENTO_RAIL_PLACEMENTS, LucentoToolCard } from '@/components/lucento/LucentoPromo'
+import { lucentoPlacementForPath } from '@/lib/lucento'
 
 const TOOL_LINKS = [
   { href: '/tools/salary-calculator', label: 'Salary Calculator Philippines' },
@@ -12,11 +14,14 @@ const TOOL_LINKS = [
 export default function ToolsCalcColumn({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? ''
   const otherTools = TOOL_LINKS.filter(({ href }) => pathname !== href)
+  const lucentoPlacement = lucentoPlacementForPath(pathname)
+  const railHasLucento = LUCENTO_RAIL_PLACEMENTS.includes(lucentoPlacement)
 
   return (
     <div className="tools-calc-column">
       <h2 className="tools-section-title tools-section-title-calc">Free Financial Tool</h2>
       {children}
+      <LucentoToolCard placement={lucentoPlacement} slot={railHasLucento ? 'inline' : 'standalone'} />
       <p className="tools-explore-label">Explore other free tools:</p>
       <div className="tools-explore-chips">
         {otherTools.map(({ href, label }) => (
@@ -26,7 +31,7 @@ export default function ToolsCalcColumn({ children }: { children: React.ReactNod
         ))}
       </div>
       <div className="tools-cta-block">
-        <p className="tools-cta-text">Want to track this automatically every month?</p>
+        <p className="tools-cta-text">Prefer the web? Track your money in your browser with a free KlaroPH account.</p>
         <div className="tools-cta-buttons">
           <Link href="/#login" className="tools-cta-primary">
             Create Free Account

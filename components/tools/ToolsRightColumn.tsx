@@ -5,6 +5,7 @@ import { ToolsPricingFree, ToolsPricingPro } from '@/components/tools/ToolsPrici
 import SalaryCalculatorInfoCard from '@/components/tools/SalaryCalculatorInfoCard'
 import LoanCalculatorGuideCard from '@/components/tools/LoanCalculatorGuideCard'
 import ThirteenthMonthPayGuideCard from '@/components/tools/ThirteenthMonthPayGuideCard'
+import { LucentoToolCard } from '@/components/lucento/LucentoPromo'
 
 /**
  * Renders right-side content for public tools layout.
@@ -20,6 +21,7 @@ export default function ToolsRightColumn() {
   if (isSalaryCalculator) {
     return (
       <div className="tools-right-col tools-right-col-salary">
+        <LucentoToolCard placement="salary-calculator" slot="rail" />
         <SalaryCalculatorInfoCard />
       </div>
     )
@@ -28,6 +30,7 @@ export default function ToolsRightColumn() {
   if (isLoanCalculator) {
     return (
       <div className="tools-right-col tools-right-col-guide">
+        <LucentoToolCard placement="loan-calculator" slot="rail" />
         <LoanCalculatorGuideCard />
       </div>
     )
@@ -36,6 +39,7 @@ export default function ToolsRightColumn() {
   if (isThirteenthMonthCalculator) {
     return (
       <div className="tools-right-col tools-right-col-guide">
+        <LucentoToolCard placement="13th-month-calculator" slot="rail" />
         <ThirteenthMonthPayGuideCard />
       </div>
     )
